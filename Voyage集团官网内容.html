@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voyage 集团 - 探索商业新航程</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #111111;
+      --accent-color: #0a0a0a;
+      --muted-color: #f5f5f5;
+      --border-color: #e0e0e0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border: 2px solid var(--text-color);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+    }
+
+    nav a {
+      position: relative;
+      padding-bottom: 0.25rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--text-color);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      transform: scaleX(1);
+    }
+
+    main {
+      margin-top: 84px;
+    }
+
+    section {
+      padding: 6rem 1.5rem;
+    }
+
+    .section-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #333333;
+      max-width: 520px;
+    }
+
+    .hero-visual {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .hero-visual .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-visual .visual-box {
+      background: var(--text-color);
+      color: var(--bg-color);
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 280px;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    .hero-visual .visual-box span {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    .hero-visual .visual-box strong {
+      font-size: 2rem;
+      letter-spacing: 0.12em;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 2rem;
+    }
+
+    .section-title span {
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.75rem;
+      color: #666666;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .about-card {
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem;
+      background: var(--bg-color);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .about-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .about-card h3 {
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      background: linear-gradient(145deg, #ffffff, #f8f8f8);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .service-card span {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #555555;
+    }
+
+    .service-card h3 {
+      font-size: 1.4rem;
+      letter-spacing: 0.05em;
+    }
+
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .logo-card {
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      min-height: 140px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .logo-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .logo-card img {
+      max-width: 100%;
+      max-height: 60px;
+      filter: grayscale(100%);
+    }
+
+    .logo-card .placeholder {
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #222222;
+    }
+
+    .contact-section {
+      background: var(--text-color);
+      color: var(--bg-color);
+      border-radius: 24px;
+      padding: 3rem;
+    }
+
+    .contact-section h3 {
+      letter-spacing: 0.08em;
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+
+    .contact-item span {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border-color);
+      color: #666666;
+      font-size: 0.85rem;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.9);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.15);
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        gap: 1rem;
+        font-size: 0.85rem;
+      }
+
+      section {
+        padding: 4.5rem 1.25rem;
+      }
+
+      .contact-section {
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-logo">VG</div>
+        <div>
+          <div>Voyage Group</div>
+          <small>探索商业新航程</small>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home" class="nav-link active">首页</a></li>
+          <li><a href="#about" class="nav-link">关于我们</a></li>
+          <li><a href="#services" class="nav-link">业务板块</a></li>
+          <li><a href="#brand" class="nav-link">品牌标识</a></li>
+          <li><a href="#contact" class="nav-link">联系方式</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home">
+      <div class="section-container hero">
+        <div>
+          <h1>Voyage 集团<br>探索商业新航程</h1>
+          <p>我们链接资本、洞察与内容，以极简而有力的方式推动商业航程。Voyage 集团旗下业务覆盖资产管理、科技财经信息与商业智能数据，为客户构建可持续的价值增长轨道。</p>
+        </div>
+        <div class="hero-visual">
+          <div class="badge">Voyage Group · Since 2021</div>
+          <div class="visual-box">
+            <span>Slogan</span>
+            <strong>Exploring the New Voyage of Business</strong>
+            <p>Strategic capital operations and intelligence services powering visionary enterprises.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-container">
+        <h2 class="section-title"><span>Our Vision</span> 关于我们</h2>
+        <div class="about-grid">
+          <div class="about-card">
+            <h3>集团定位</h3>
+            <p>Voyage 集团聚焦科技、金融与商业创新领域，构建以研究驱动的综合服务体系，为企业、投资机构与行业决策者提供专业支撑。</p>
+          </div>
+          <div class="about-card">
+            <h3>价值主张</h3>
+            <p>以极简主义的表达传递复杂信息，用数据化、系统化的服务方式协同客户，实现商业航程中的稳健前行与敏捷决策。</p>
+          </div>
+          <div class="about-card">
+            <h3>战略布局</h3>
+            <p>通过资本、媒体与情报三大业务集群互为支撑，形成从市场洞察到资产配置的闭环，持续拓展全球化视野。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-container">
+        <h2 class="section-title"><span>Business Matrix</span> 业务板块</h2>
+        <div class="services-grid">
+          <article class="service-card">
+            <span>Voyage Capital</span>
+            <h3>资产管理</h3>
+            <p>以严谨的投资逻辑和多元化资产组合管理科技与新经济领域的高潜力项目，助力资本航程穿越周期。</p>
+          </article>
+          <article class="service-card">
+            <span>Voyage Horizon</span>
+            <h3>科技财经自媒体</h3>
+            <p>打造面向创新者的深度内容矩阵，提供前瞻洞察、行业分析与观点报道，为商业决策提供立体化参考。</p>
+          </article>
+          <article class="service-card">
+            <span>Voyage Intelligence</span>
+            <h3>付费商业资讯</h3>
+            <p>输出定制化研究报告、市场监测与数据服务，以情报驱动商业判断，支持客户快速定位增长机会。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="brand">
+      <div class="section-container">
+        <h2 class="section-title"><span>Brand Identity</span> 品牌标识</h2>
+        <p style="max-width: 720px; margin-bottom: 2.5rem; color: #444444;">Voyage 品牌家族延续黑白高对比视觉识别语言，以统一的几何构图和留白营造专业、沉稳的品牌印象。以下展示的 LOGO 版本已全面适配数字与线下场景。</p>
+        <div class="logo-grid">
+          <div class="logo-card">
+            <div class="placeholder">Voyage Group</div>
+          </div>
+          <div class="logo-card">
+            <div class="placeholder">Voyage Capital</div>
+          </div>
+          <div class="logo-card">
+            <div class="placeholder">Voyage Horizon</div>
+          </div>
+          <div class="logo-card">
+            <div class="placeholder">Voyage Intelligence</div>
+          </div>
+          <div class="logo-card">
+            <div class="placeholder">Voyage Labs</div>
+          </div>
+          <div class="logo-card">
+            <div class="placeholder">Voyage Insight</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-container">
+        <div class="contact-section">
+          <h3>与 Voyage 一同规划下一段航程</h3>
+          <div class="contact-grid">
+            <div class="contact-item">
+              <span>总部地址</span>
+              <p>中国 · 上海市黄浦区外滩金融集聚带</p>
+            </div>
+            <div class="contact-item">
+              <span>商务合作</span>
+              <p>biz@voyagegroup.com</p>
+            </div>
+            <div class="contact-item">
+              <span>媒体联系</span>
+              <p>media@voyagegroup.com</p>
+            </div>
+            <div class="contact-item">
+              <span>关注我们</span>
+              <p>微信公众号 / LinkedIn / 抖音 @VoyageGroup</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="back-to-top" aria-label="回到顶部" title="回到顶部">↑</button>
+
+  <footer>
+    <div class="section-container">
+      <p>© 2024 Voyage Group. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = Array.from(navLinks).map(link => document.querySelector(link.getAttribute('href')));
+    const backToTop = document.querySelector('.back-to-top');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.remove('active'));
+          const activeLink = document.querySelector(`a[href="#${entry.target.id}"]`);
+          if (activeLink) {
+            activeLink.classList.add('active');
+          }
+        }
+      });
+    }, {
+      threshold: 0.6
+    });
+
+    sections.forEach(section => {
+      if (section) {
+        observer.observe(section);
+      }
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.addEventListener('scroll', () => {
+      backToTop.style.opacity = window.scrollY > 400 ? 1 : 0;
+    });
+  </script>
+</body>
+</html>
